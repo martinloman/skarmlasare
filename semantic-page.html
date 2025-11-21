@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantiska webben - Med semantiska taggar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        nav {
+            background-color: #34495e;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        nav a:hover {
+            text-decoration: underline;
+        }
+        
+        main {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        article {
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        ul {
+            margin-left: 20px;
+        }
+        
+        aside {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        code {
+            background-color: #f8f8f8;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Semantiska webben</h1>
+        <p>En guide till semantisk webbteknik och dess betydelse</p>
+    </header>
+    
+    <nav aria-label="Huvudnavigation">
+        <ul>
+            <li><a href="#introduktion">Introduktion</a></li>
+            <li><a href="#teknisk">Teknisk översikt</a></li>
+            <li><a href="#exempel">Exempel</a></li>
+            <li><a href="#relaterat">Se även</a></li>
+            <li><a href="non-semantic-page.html">icke-semantisk version</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <article>
+            <section id="introduktion">
+                <h2>Vad är Semantiska webben?</h2>
+                <p>
+                    Semantiska webben (engelska: Semantic Web) är ett begrepp myntat av 
+                    World Wide Web Consortiums (W3C) chef Tim Berners-Lee, som också är 
+                    skapare av världswebben (WWW). Begreppet beskriver metoder och teknik 
+                    för att möjliggöra för maskiner att förstå innebörden eller "semantiken" 
+                    i informationen på webben.
+                </p>
+                <p>
+                    Den ursprungliga visionen var att tillgången på maskinläsbara metadata 
+                    skulle möjliggöra för automatiska agenter och annan programvara att 
+                    ansluta till internet på ett mer intelligent sätt.
+                </p>
+                <aside>
+                    <h3>Viktigt att veta</h3>
+                    <p>
+                        Även om termen "semantiska webben" inte är formellt definierad, så 
+                        används den för att beskriva den modell och de tekniker som 
+                        föreslagits av W3C.
+                    </p>
+                </aside>
+            </section>
+            
+            <section id="teknisk">
+                <h2>Teknisk översikt</h2>
+                <p>
+                    Medan världswebben är en standard för att presentera (sammanlänkade) 
+                    dokument så går semantiska webben längre och standardiserar även hur 
+                    man uttrycker data och kunskap. Man har bland annat standardiserat hur 
+                    man refererar till objekt som man vill beskriva.
+                </p>
+                
+                <h3>Tripletter och URI</h3>
+                <p>
+                    Man identifierar objekt med unika identifierare, så kallade URI, som 
+                    tekniskt sett är webbadresser. Data och kunskap uttrycks sedan genom 
+                    att skapa tripletter av objekt, predikat och subjekt, där både objektet, 
+                    predikatet och subjektet så långt som möjligt ska använda standardiserade 
+                    identifierare.
+                </p>
+                
+                <h3>Exempel på triplett</h3>
+                <p>Ett exempel på en triplett, på vanlig svenska, är:</p>
+                <ul>
+                    <li><strong>Subjekt:</strong> Stockholm</li>
+                    <li><strong>Predikat:</strong> "är huvudstad i"</li>
+                    <li><strong>Objekt:</strong> Sverige</li>
+                </ul>
+                
+                <p>Exempel på hur tripletten ovan kunde se ut, i RDF-form:</p>
+                <ul>
+                    <li><strong>Subjekt:</strong> <code>http://example.org/citiesOntology/Stockholm</code></li>
+                    <li><strong>Predikat:</strong> <code>http://example.org/geographyOntology/CapitalIn</code></li>
+                    <li><strong>Objekt:</strong> <code>http://example.org/countriesOntology/Sweden</code></li>
+                </ul>
+                
+                <h3>Dataintegration</h3>
+                <p>
+                    Genom att all data och kunskap som uttrycks om ett visst objekt 
+                    (till exempel Stockholm), idealt refererar till samma unika URI, är 
+                    tanken att man lätt kan samla ihop alla data som finns på webben, om 
+                    just detta objekt. Semantisk webbteknik brukar sägas göra data läsbart 
+                    av datorer (eng. uttryck: "machine readable").
+                </p>
+            </section>
+            
+            <section id="exempel">
+                <h2>Exempel</h2>
+                <p>Svenska projekt som gjort sina data till en del av den semantiska webben:</p>
+                <ul>
+                    <li>K-samsök (Riksantikvarieämbetet)</li>
+                    <li>Lagrummet.se (Domstolsverket)</li>
+                    <li>Libris (Kungliga Biblioteket)</li>
+                    <li>Nobelprisdata (Nobelstiftelsen)</li>
+                </ul>
+                
+                <p>Exempel utanför Sverige:</p>
+                <ul>
+                    <li>Facebook (via Open Graph API:et)</li>
+                </ul>
+            </section>
+            
+            <section id="relaterat">
+                <h2>Se även</h2>
+                <nav aria-label="Relaterade ämnen">
+                    <ul>
+                        <li>Länkade data</li>
+                        <li>RDF (Resource Description Framework)</li>
+                        <li>Taxonomi</li>
+                        <li>Ontologi</li>
+                        <li>Öppna data</li>
+                    </ul>
+                </nav>
+            </section>
+        </article>
+    </main>
+    
+    <footer>
+        <p>
+            Innehåll baserat på Wikipedia-artikeln 
+            <a href="https://sv.wikipedia.org/wiki/Semantiska_webben" style="color: #3498db;">Semantiska webben</a>
+        </p>
+        <p>
+            <small>
+                Skapad som demonstration av semantisk HTML för skärmläsare. 
+                Denna sida använder korrekta semantiska taggar, rubriker och navigeringselement.
+            </small>
+        </p>
+    </footer>
+</body>
+</html>
